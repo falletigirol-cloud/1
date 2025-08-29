@@ -1,0 +1,48 @@
+{
+  "current": {
+    "color_primary": "#228B22",
+    "color_secondary": "#000080",
+    "color_text": "#333333",
+    "color_link": "#228B22",
+    "color_bg": "#F8F8F8",
+    "color_bg_alt": "#EFEFEF",
+    "font_heading": "montserrat_700",
+    "font_size_h1": 48,
+    "font_size_h2": 36,
+    "font_size_h3": 28,
+    "font_body": "roboto_400",
+    "font_size_body": 16,
+    "logo_width": 200,
+    "company_name": "E-BikeHub Italia S.R.L.S.",
+    "company_reg_number": "IT-12345678901",
+    "company_vat_number": "IT12345678901",
+    "company_website": "ebikehubitalia.it",
+    "company_email": "info@ebikehubitalia.it",
+    "company_phone": "+39 02 1234 5678",
+    "sections": {
+    }
+  },
+  "presets": {
+    "Default": {
+      "color_primary": "#228B22",
+      "color_secondary": "#000080",
+      "color_text": "#333333",
+      "color_link": "#228B22",
+      "color_bg": "#F8F8F8",
+      "color_bg_alt": "#EFEFEF",
+      "font_heading": "montserrat_700",
+      "font_size_h1": 48,
+      "font_size_h2": 36,
+      "font_size_h3": 28,
+      "font_body": "roboto_400",
+      "font_size_body": 16,
+      "logo_width": 200,
+      "company_name": "E-BikeHub Italia S.R.L.S.",
+      "company_reg_number": "IT-12345678901",
+      "company_vat_number": "IT12345678901",
+      "company_website": "ebikehubitalia.it",
+      "company_email": "info@ebikehubitalia.it",
+      "company_phone": "+39 02 1234 5678"
+    }
+  }
+}

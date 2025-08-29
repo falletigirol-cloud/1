@@ -1,0 +1,60 @@
+<div class="featured-collection-section">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+  <div class="product-grid" style="--grid-columns: {{ section.settings.products_per_row }};">
+    {%- liquid
+      assign collection = section.settings.collection
+      if collection.products.size > 0
+        for product in collection.products limit: section.settings.products_to_show
+          assign product_card_product = product
+          render 'product-card', product_card_product: product_card_product
+        endfor
+      else
+        for i in (1..section.settings.products_to_show)
+          render 'product-card-placeholder'
+        endfor
+      endif
+    -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Prodotti in Vetrina"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "label": "Products per row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

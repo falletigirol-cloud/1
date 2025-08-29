@@ -1,0 +1,60 @@
+<div class="cart-page page-container">
+  {% if cart.item_count > 0 %}
+    <h1>Il tuo carrello</h1>
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-form">
+      <table class="cart-items">
+        <thead>
+          <tr>
+            <th colspan="2">Prodotto</th>
+            <th>Prezzo</th>
+            <th>Quantità</th>
+            <th style="text-align: right;">Totale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr class="cart-item">
+              <td class="cart-item__image">
+                <a href="{{ item.url }}">
+                  <img src="{{ item.image | image_url: width: 100 }}" alt="{{ item.image.alt | escape }}" width="100" height="100">
+                </a>
+              </td>
+              <td class="cart-item__details">
+                <a href="{{ item.url }}">{{ item.product.title }}</a>
+                <p>{{ item.variant.title }}</p>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0">Rimuovi</a>
+              </td>
+              <td class="cart-item__price">{{ item.original_price | money }}</td>
+              <td class="cart-item__quantity">
+                <input type="number" name="updates[]" id="updates_{{ item.key }}" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.title }}">
+              </td>
+              <td class="cart-item__line-price" style="text-align: right;">{{ item.final_line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cart-footer" style="text-align: right; margin-top: 2rem;">
+        <p>Subtotale: {{ cart.total_price | money }}</p>
+        <p><small>Tasse e spedizione calcolate al checkout.</small></p>
+        <button type="submit" name="update" class="button">Aggiorna carrello</button>
+        <button type="submit" name="checkout" class="button button--primary">Checkout</button>
+      </div>
+    </form>
+  {% else %}
+    <div class="cart--empty-state" style="text-align: center; padding: 4rem 2rem;">
+      <h2>Il tuo carrello è vuoto.</h2>
+      <p>Sembra che non ci siano ancora e-bike o accessori nel tuo carrello. Esplora le nostre collezioni e trova l'e-bike perfetta per te!</p>
+      <a href="{{ routes.all_products_collection_url }}" class="button button--primary" style="margin-top: 2rem;">
+        Inizia lo shopping
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,94 @@
+{% comment %}
+  Header section
+{% endcomment %}
+
+<div class="announcement-bar" style="background-color: {{ section.settings.announcement_bar_bg }}; color: {{ section.settings.announcement_bar_text_color }};">
+  <p class="announcement-bar__message">{{ section.settings.announcement_bar_text | escape }}</p>
+</div>
+
+<header class="site-header">
+  <div class="site-header__logo">
+    <a href="{{ routes.root_url }}">
+      {% if settings.logo %}
+        <img src="{{ settings.logo | image_url: width: settings.logo_width }}" alt="{{ shop.name }}" style="width: {{ settings.logo_width }}px;">
+      {% else %}
+        <h1>{{ shop.name }}</h1>
+      {% endif %}
+    </a>
+  </div>
+
+  <nav class="site-header__nav" role="navigation">
+    <ul class="site-nav">
+      {% for link in section.settings.main_menu.links %}
+        <li class="site-nav__item{% if link.links != blank %} has-dropdown{% endif %}">
+          <a href="{{ link.url }}" class="site-nav__link">{{ link.title }}</a>
+          {% if link.links != blank %}
+            <ul class="site-nav__dropdown">
+              {% for child_link in link.links %}
+                <li><a href="{{ child_link.url }}">{{ child_link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="site-header__icons">
+    <a href="{{ routes.search_url }}" class="site-header__icon site-header__search">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </a>
+    <a href="{{ routes.account_url }}" class="site-header__icon site-header__account">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+    <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      <span class="cart-count">{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "text",
+      "id": "announcement_bar_text",
+      "label": "Text",
+      "default": "Spedizione gratuita per ordini superiori a €150!"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bar_bg",
+      "label": "Background Color",
+      "default": "#228B22"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bar_text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main Menu",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

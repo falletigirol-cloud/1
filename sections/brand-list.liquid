@@ -1,0 +1,54 @@
+<div class="brand-list-section">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+  <div class="brand-list">
+    {% for block in section.blocks %}
+      <div class="brand-list__item" {{ block.shopify_attributes }}>
+        {% if block.settings.logo != blank %}
+          <img src="{{ block.settings.logo | image_url: width: 150 }}" alt="{{ block.settings.logo.alt | escape }}">
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Brand List",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "I Brand che Selezioniamo per Te"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand_logo",
+      "name": "Brand Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand List",
+      "blocks": [
+        { "type": "brand_logo" },
+        { "type": "brand_logo" },
+        { "type": "brand_logo" },
+        { "type": "brand_logo" },
+        { "type": "brand_logo" },
+        { "type": "brand_logo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

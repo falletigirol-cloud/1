@@ -1,0 +1,182 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "E-BikeHub Italia",
+    "theme_version": "1.0.0",
+    "theme_author": "Jules for E-BikeHub Italia",
+    "theme_documentation_url": "https://ebikehubitalia.it",
+    "theme_support_url": "mailto:info@ebikehubitalia.it"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary",
+        "default": "#228B22"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secondary",
+        "default": "#000080"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Main Text",
+        "default": "#333333"
+      },
+      {
+        "type": "color",
+        "id": "color_link",
+        "label": "Link",
+        "default": "#228B22"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Site Background",
+        "default": "#F8F8F8"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_alt",
+        "label": "Alternative Background",
+        "default": "#EFEFEF"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Font",
+        "default": "montserrat_700"
+      },
+      {
+        "type": "range",
+        "id": "font_size_h1",
+        "label": "H1 Size",
+        "min": 24,
+        "max": 64,
+        "step": 1,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "font_size_h2",
+        "label": "H2 Size",
+        "min": 20,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "default": 36
+      },
+      {
+        "type": "range",
+        "id": "font_size_h3",
+        "label": "H3 Size",
+        "min": 16,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 28
+      },
+      {
+        "type": "header",
+        "content": "Body Text"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Font",
+        "default": "roboto_400"
+      },
+      {
+        "type": "range",
+        "id": "font_size_body",
+        "label": "Font Size",
+        "min": 12,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      }
+    ]
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo Width",
+        "min": 50,
+        "max": 400,
+        "step": 10,
+        "unit": "px",
+        "default": 200
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Company Information",
+    "settings": [
+      {
+        "type": "text",
+        "id": "company_name",
+        "label": "Company Name",
+        "default": "E-BikeHub Italia S.R.L.S."
+      },
+      {
+        "type": "text",
+        "id": "company_reg_number",
+        "label": "Company Registration Number",
+        "default": "IT-12345678901"
+      },
+      {
+        "type": "text",
+        "id": "company_vat_number",
+        "label": "VAT Number",
+        "default": "IT12345678901"
+      },
+      {
+        "type": "text",
+        "id": "company_website",
+        "label": "Official Website",
+        "default": "ebikehubitalia.it"
+      },
+      {
+        "type": "text",
+        "id": "company_email",
+        "label": "Company Email",
+        "default": "info@ebikehubitalia.it"
+      },
+      {
+        "type": "text",
+        "id": "company_phone",
+        "label": "Company Phone",
+        "default": "+39 02 1234 5678"
+      }
+    ]
+  }
+]

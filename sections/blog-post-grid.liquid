@@ -1,0 +1,50 @@
+<div class="blog-post-grid-section">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+  <div class="blog-post-grid">
+    {%- liquid
+      assign blog = section.settings.blog
+      if blog.articles.size > 0
+        for article in blog.articles limit: section.settings.posts_to_show
+          render 'blog-post-card', article: article
+        endfor
+      else
+        for i in (1..section.settings.posts_to_show)
+          render 'blog-post-card-placeholder'
+        endfor
+      endif
+    -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog Post Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Esplora il Nostro Hub di Risorse"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "posts_to_show",
+      "label": "Posts to show",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Post Grid"
+    }
+  ]
+}
+{% endschema %}

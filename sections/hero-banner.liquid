@@ -1,0 +1,71 @@
+<div class="hero-banner">
+  {% for block in section.blocks %}
+    <div class="hero-banner__slide" {{ block.shopify_attributes }}>
+      {% if block.settings.image != blank %}
+        <img src="{{ block.settings.image | image_url: width: 1920, height: 1080 }}" alt="{{ block.settings.image.alt | escape }}" class="hero-banner__image">
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+      <div class="hero-banner__content">
+        <h2 class="hero-banner__title">{{ block.settings.title | escape }}</h2>
+        <p class="hero-banner__subtitle">{{ block.settings.subtitle | escape }}</p>
+        {% if block.settings.button_text != blank and block.settings.button_link != blank %}
+          <a href="{{ block.settings.button_link }}" class="button button--primary">{{ block.settings.button_text | escape }}</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "La tua e-bike perfetta, selezionata e garantita."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Siamo curatori esperti del mondo e-bike, con la più vasta selezione multibrand in Italia."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Esplora le Bici"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

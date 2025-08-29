@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "brand_list": {
+      "type": "brand-list",
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "blog_post_grid": {
+      "type": "blog-post-grid",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_banner",
+    "brand_list",
+    "featured_collection",
+    "newsletter",
+    "blog_post_grid"
+  ]
+}

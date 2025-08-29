@@ -1,0 +1,38 @@
+<div class="newsletter-section">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+  <div class="rte">
+    {{ section.settings.description }}
+  </div>
+  {% form 'customer', class: 'newsletter-form' %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <div class="newsletter-form__field-wrapper">
+      <input type="email" name="contact[email]" class="newsletter-form__input" placeholder="La tua email" required>
+      <button type="submit" class="button button--primary">{{ 'general.newsletter_form.submit' | t }}</button>
+    </div>
+  {% endform %}
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Resta in Contatto con Noi"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Iscriviti per ricevere guide esclusive, offerte personalizzate e aggiornamenti sui nuovi modelli.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

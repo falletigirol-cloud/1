@@ -1,0 +1,80 @@
+{% comment %}
+  Product section
+{% endcomment %}
+
+<div class="product-page" data-section-id="{{ section.id }}" data-section-type="product-template">
+  <div class="product-gallery">
+    {% for media in product.media %}
+      <img src="{{ media | image_url: width: 1200 }}" alt="{{ media.alt | escape }}">
+    {% endfor %}
+  </div>
+
+  <div class="product-details">
+    <h1 class="product-title">{{ product.title }}</h1>
+    <p class="product-vendor">{{ product.vendor }}</p>
+    <p class="product-price">{{ product.price | money }}</p>
+
+    {% form 'product', product %}
+      <select name="id" id="variant-selector" class="product-variants">
+        {% for variant in product.variants %}
+          <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}>
+            {{ variant.title }} - {{ variant.price | money }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <div class="product-quantity">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1">
+      </div>
+
+      <button type="submit" name="add" class="button button--primary" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+        {% if product.selected_or_first_available_variant.available %}
+          Aggiungi al carrello
+        {% else %}
+          Esaurito
+        {% endif %}
+      </button>
+    {% endform %}
+
+    <div class="product-description rte">
+      {{ product.description }}
+    </div>
+
+    <div class="product-tabs">
+      <div class="tab">
+        <button class="tablinks" data-tab="tech-specs" id="defaultOpen">Scheda Tecnica</button>
+        <button class="tablinks" data-tab="shipping">Spedizione e Resi</button>
+        <button class="tablinks" data-tab="size-guide">Guida alle Taglie</button>
+      </div>
+
+      <div id="tech-specs" class="tabcontent">
+        <h3>Scheda Tecnica</h3>
+        <p>Dati estratti dal dataset (es. motore, autonomia, freni, etc.)</p>
+        {% comment %} Logic to pull from metafields would go here {% endcomment %}
+      </div>
+
+      <div id="shipping" class="tabcontent">
+        <h3>Spedizione e Resi</h3>
+        <p>Offriamo spedizioni rapide e affidabili su tutto il territorio italiano. Per ordini superiori a €150 la spedizione è gratuita. Per tutti gli altri ordini, il costo di spedizione è di soli €10. I tuoi ordini vengono gestiti dai nostri partner logistici BRT e GLS. Se cambi idea, puoi richiedere il reso entro 30 giorni dall'acquisto, secondo i termini specificati nella nostra Politica sui Resi.</p>
+      </div>
+
+      <div id="size-guide" class="tabcontent">
+        <h3>Guida alle Taglie</h3>
+        <p>Forniremo a breve una guida dettagliata per aiutarti a scegliere la taglia perfetta per la tua e-bike. Controlla le specifiche geometriche del telaio e la nostra guida per trovare la misura ideale per te.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Page Settings"
+    }
+  ]
+}
+{% endschema %}
